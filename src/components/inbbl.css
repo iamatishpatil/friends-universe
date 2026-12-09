@@ -1,0 +1,146 @@
+.inbbl-wrapper {
+  padding: 56px 0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(160, 216, 0, 0.14), transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(99, 102, 241, 0.1), transparent 45%),
+    #f8fafc;
+}
+
+.inbbl-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(32, 29, 29, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+  border-radius: 28px;
+  padding: 40px;
+}
+
+.inbbl-heading {
+  color: var(--black);
+  font-size: clamp(28px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.24;
+  margin-bottom: 0;
+}
+
+.inbbl-heading span {
+  color: var(--greenish);
+}
+
+.inbbl-logo {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.14));
+}
+
+.inbbl-text {
+  font-size: clamp(15.5px, 1.35vw, 18px);
+  color: var(--mid-black);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.inbbl-store-status {
+  font-size: 14.5px;
+  color: var(--mid-black);
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.inbbl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.inbbl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
+}
+
+.inbbl-btn.primary-link {
+  background: var(--greenish);
+  color: var(--black);
+}
+
+.inbbl-btn.primary-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(160, 216, 0, 0.35);
+}
+
+.inbbl-btn.outline {
+  background: transparent;
+  color: var(--mid-black);
+  border-color: var(--mid-black);
+}
+
+.inbbl-btn.outline:hover {
+  background: var(--mid-black);
+  color: var(--white);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 767px) {
+  .inbbl-wrapper {
+    padding: 32px 0;
+  }
+
+  .inbbl-card {
+    border-radius: 22px;
+    padding: 24px 18px;
+  }
+
+  .inbbl-heading {
+    font-size: clamp(25px, 6.8vw, 32px);
+    line-height: 1.28;
+  }
+
+  .inbbl-text {
+    font-size: 15px;
+    line-height: 1.62;
+    margin-top: 4px;
+    margin-bottom: 14px;
+  }
+
+  .inbbl-logo {
+    max-width: 96px;
+    margin: 4px auto 8px;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
+  }
+
+  .inbbl-store-status {
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+
+  .inbbl-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    gap: 10px;
+  }
+
+  .inbbl-btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}

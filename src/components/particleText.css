@@ -1,0 +1,14 @@
+.particle-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.particle-section canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}

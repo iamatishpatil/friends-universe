@@ -1,0 +1,35 @@
+.supporting-wrapper {
+  padding: 56px 0 0;
+  background: #ffffff;
+}
+
+.supporting-card {
+  padding: 0 0 12px;
+}
+
+.supporting-heading {
+  color: var(--black);
+  font-size: clamp(28px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.28;
+  margin-bottom: 0;
+}
+
+.supporting-heading span {
+  color: var(--greenish);
+}
+
+@media (max-width: 767px) {
+  .supporting-wrapper {
+    padding: 32px 0 0;
+  }
+
+  .supporting-card {
+    padding: 0 0 8px;
+  }
+
+  .supporting-heading {
+    font-size: clamp(24px, 6.6vw, 30px);
+    line-height: 1.3;
+  }
+}

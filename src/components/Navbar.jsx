@@ -1,125 +1,121 @@
-import React, { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import "./Navbar.css";
+import f_u_logo from "../assets/imgs/f_u_logo.png";
 
-export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
+    lastScrollY.current = window.scrollY || 0;
+
+    const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY || 0);
+
+      if (menuOpen) {
+        setNavVisible(true);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      if (currentY <= 40) {
+        setNavVisible(true);
+      } else if (currentY > lastScrollY.current + 6 && currentY > 72) {
+        setNavVisible(false);
+      } else if (currentY < lastScrollY.current - 2) {
+        setNavVisible(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen]);
+
+  const handleLogoRefresh = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname || "/");
+    }
+    window.location.reload();
+  };
 
   const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
-    if (location.pathname !== "/") {
-      navigate(`/#${id}`);
-    } else {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    setMenuOpen(false);
+    const section = document.getElementById(id);
+    section?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <header className="navbar-header">
-      <div className="container navbar-container">
-        {/* Brand Logo */}
-        <Link to="/" className="brand-logo" aria-label="Friends Universe Private Limited Home">
-          <div className="logo-icon-wrap">
-            <img 
-              src="/logo-icon.png" 
-              alt="Friends Universe Logo" 
-              className="navbar-brand-img"
-              width="38"
-              height="38" 
-            />
-          </div>
-          <div className="brand-text">
-            <span className="brand-name">FRIENDS UNIVERSE</span>
-            <span className="brand-legal">PRIVATE LIMITED</span>
-          </div>
-        </Link>
+    <header className={`navbar-outer ${navVisible ? "" : "nav-hidden"}`}>
+      <div className="container">
+        <nav className="custom-navbar" aria-label="Main navigation">
+          {/* LEFT: BRAND (click to refresh page) */}
+          <a
+            href="/"
+            className="nav-brand"
+            onClick={handleLogoRefresh}
+            aria-label="Friends Universe Private Limited Home - Refresh page"
+          >
+            <img src={f_u_logo} alt="Friends Universe Logo" className="nav-logo" />
+            <span className="nav-brand-text">Friends Universe</span>
+          </a>
 
-        {/* Clean Desktop Navigation */}
-        <nav className="desktop-nav">
-          <Link to="/" className={`nav-link ${location.pathname === "/" && !location.hash ? "active" : ""}`}>
-            Home
-          </Link>
-          <Link 
-            to="/#product" 
-            className="nav-link" 
-            onClick={() => scrollToSection("product")}
-          >
-            inbbl (App)
-          </Link>
-          <Link 
-            to="/#services" 
-            className="nav-link" 
-            onClick={() => scrollToSection("services")}
-          >
-            What We Do
-          </Link>
-          <Link to="/about" className={`nav-link ${location.pathname === "/about" ? "active" : ""}`}>
-            About
-          </Link>
-          <Link to="/support" className={`nav-link ${location.pathname === "/support" ? "active" : ""}`}>
-            Help &amp; Support
-          </Link>
-        </nav>
+          {/* RIGHT: 3 CORE LINKS + MOBILE HAMBURGER */}
+          <ul className={`nav-center ${menuOpen ? "open" : ""}`}>
+            <li>
+              <a
+                href="#business"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("business");
+                }}
+              >
+                Business
+              </a>
+            </li>
+            <li>
+              <a
+                href="#about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("about");
+                }}
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact-us"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("contact-us");
+                }}
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
 
-        {/* Contact Action */}
-        <div className="nav-actions">
-          <Link 
-            to="/#contact" 
-            className="btn btn-primary nav-cta"
-            onClick={() => scrollToSection("contact")}
+          <button
+            type="button"
+            className={`hamburger ${menuOpen ? "active" : ""}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
           >
-            Contact Us
-          </Link>
-
-          <button 
-            type="button" 
-            className="mobile-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div className={`mobile-drawer ${mobileMenuOpen ? "open" : ""}`}>
-        <div className="mobile-drawer-content">
-          <Link to="/" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>
-            Home
-          </Link>
-          <Link to="/#product" className="mobile-link" onClick={() => scrollToSection("product")}>
-            inbbl (Upcoming App)
-          </Link>
-          <Link to="/#services" className="mobile-link" onClick={() => scrollToSection("services")}>
-            What We Do
-          </Link>
-          <Link to="/about" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>
-            About Us
-          </Link>
-          <Link to="/support" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>
-            Help &amp; Support
-          </Link>
-
-          <div className="mobile-action-wrap">
-            <Link 
-              to="/#contact" 
-              className="btn btn-primary w-100 text-center"
-              onClick={() => scrollToSection("contact")}
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
+        </nav>
       </div>
     </header>
   );
-}
+};
+
+export default Navbar;

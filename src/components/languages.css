@@ -1,0 +1,41 @@
+/* LANGUAGE BANNER */
+.language-wrapper {
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  padding-bottom: 52px;
+}
+
+/* Moving strip */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 15s linear infinite;
+}
+
+/* Image styling */
+.marquee img {
+  height: 96px;
+  width: auto;
+  margin-right: 3px;
+}
+
+@media (max-width: 767px) {
+  .language-wrapper {
+    padding-bottom: 28px;
+  }
+
+  .marquee img {
+    height: 54px;
+  }
+}
+
+/* Animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

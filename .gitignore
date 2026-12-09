@@ -1,7 +1,4 @@
 # Logs
-# Cloned repos / local forks
-japleen-friend-universe/
-
 logs
 *.log
 npm-debug.log*
@@ -11,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+build
 dist
 dist-ssr
 *.local

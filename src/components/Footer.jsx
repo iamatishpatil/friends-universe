@@ -1,121 +1,160 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { MapPin, MessageSquare, Building2, ShieldCheck, Phone, Mail } from "lucide-react";
 import "./Footer.css";
+import f_u_logo from "../assets/imgs/f_u_logo.png";
+import location from "../assets/imgs/location_icon.png";
+import phn from "../assets/imgs/phn_icon.png";
+import email from "../assets/imgs/email_icon.png";
 
-export default function Footer() {
+const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="footer-wrap">
-      <div className="container footer-container">
-        {/* Top Grid */}
-        <div className="footer-grid">
-          {/* Col 1: Brand & Contact Info */}
-          <div className="footer-col brand-col">
-            <Link to="/" className="footer-logo" aria-label="Friends Universe Private Limited">
-              <div className="footer-logo-icon">
-                <img 
-                  src="/logo-icon.png" 
-                  alt="Friends Universe" 
-                  className="footer-brand-img"
-                  width="36" 
-                  height="36" 
-                />
-              </div>
-              <div className="footer-logo-text">
-                <span className="brand-title">FRIENDS UNIVERSE</span>
-                <span className="brand-subtitle">PRIVATE LIMITED</span>
-              </div>
-            </Link>
-            <p className="footer-tagline">
-              Friends Universe Private Limited is an independent software and mobile applications company based in Bengaluru. 
-              Creators of the upcoming voice platform <strong>inbbl</strong>.
-            </p>
+  const scrollToSection = (e, id) => {
+    e.preventDefault();
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
-            <div className="footer-reg-box">
-              <div className="footer-reg-row">
-                <Building2 size={14} className="reg-icon" />
-                <div className="footer-reg-badges">
-                  <span className="footer-reg-tag">
-                    <span className="reg-tag-label">CIN:</span>
-                    <strong className="cin-code">U62090KA2026PTC215046</strong>
-                  </span>
-                  <span className="footer-reg-tag">
-                    <span className="reg-tag-label">D-U-N-S®:</span>
-                    <strong className="cin-code">77-201-0629</strong>
-                  </span>
-                </div>
-              </div>
-              <div className="footer-reg-row">
-                <Phone size={14} className="reg-icon" />
-                <a href="tel:+918087763470" className="footer-contact-link">+91 80877 63470</a>
-              </div>
-              <div className="footer-reg-row">
-                <Mail size={14} className="reg-icon" />
-                <a href="mailto:support@friendsuniverse.in" className="footer-contact-link">support@friendsuniverse.in</a>
-              </div>
-              <div className="footer-reg-row">
-                <MapPin size={14} className="reg-icon" />
-                <span>46/4, Novel Tech Park, Begur, Gb Palya Kudlu Gate, Bengaluru Urban, Karnataka - 560068</span>
-              </div>
+  return (
+    <footer id="contact-us" className="footer-wrapper">
+      <div className="container footer-card">
+
+        {/* ROW 1 */}
+        <div className="row align-items-center footer-row-1 g-4">
+          <div className="col-12 col-lg-8 text-start" data-aos="fade-up" data-aos-duration="650">
+            <span className="section-eyebrow dark">Contact</span>
+            <h2 className="footer-title-fu text-start">
+              Friends Universe<span>.</span>
+            </h2>
+            <p className="footer-desc friendly-justify">
+              Friends Universe Private Limited is a technology-driven software company based in Bengaluru that designs, develops, and promotes high-performance mobile and web applications, helping startups and businesses launch faster, operate efficiently, and scale confidently.
+            </p>
+            <div className="footer-statutory-badges">
+              <span className="footer-statutory-pill">
+                <span className="statutory-lbl">CIN:</span>
+                <code>U62090KA2026PTC215046</code>
+              </span>
+              <span className="footer-statutory-pill">
+                <span className="statutory-lbl">D-U-N-S®:</span>
+                <code>77-201-0629</code>
+              </span>
             </div>
           </div>
 
-          {/* Col 2: Product */}
-          <div className="footer-col">
-            <h4 className="footer-heading">Mobile Platform</h4>
+          <div className="col-12 col-lg-4 text-lg-end text-start" data-aos="fade-up" data-aos-duration="650" data-aos-delay="100">
+            <img
+              src={f_u_logo}
+              alt="Friends Universe Private Limited Logo"
+              className="footer-logo"
+            />
+          </div>
+        </div>
+
+        <hr className="footer-divider" />
+
+        {/* ROW 2 */}
+        <div className="row footer-row-2 g-4" data-aos="fade-up" data-aos-duration="650" data-aos-delay="100">
+
+          {/* COL 1: CONTACT DETAILS */}
+          <div className="col-12 col-md-6 footer-contact-col">
+            <div className="footer-contact-item">
+              <img src={location} alt="location" />
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=46%2F4+Novel+Tech+Park+Begur+GB+Palya+Kudlu+Gate+Bengaluru+560068"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-contact-link"
+              >
+                46/4, Novel Tech Park, Begur, GB Palya Kudlu Gate,
+                Bengaluru Urban, Karnataka - 560068, India.
+              </a>
+            </div>
+            <div className="footer-contact-item">
+              <img src={phn} alt="phone" />
+              <a href="tel:+918087763470" className="footer-contact-link">
+                +91 80877 63470
+              </a>
+            </div>
+            <div className="footer-contact-item">
+              <img src={email} alt="email" />
+              <a href="mailto:support@friendsuniverse.in" className="footer-contact-link">
+                support@friendsuniverse.in
+              </a>
+            </div>
+            <div className="footer-contact-item">
+              <img src={email} alt="corporate email" />
+              <a href="mailto:contact@friendsuniverse.in" className="footer-contact-link">
+                contact@friendsuniverse.in
+              </a>
+            </div>
+          </div>
+
+          {/* COL 2: QUICK LINKS */}
+          <div className="col-6 col-md-3 footer-links-col text-start">
+            <h6 className="footer-title">Navigate</h6>
             <ul className="footer-links">
               <li>
-                <Link to="/#product" className="footer-link">
-                  inbbl (Upcoming App)
-                </Link>
+                <a href="#home" onClick={(e) => scrollToSection(e, "home")}>
+                  <span className="arrow">›</span>
+                  <span>Home</span>
+                </a>
               </li>
-              <li><span className="footer-sub-badge">iOS &amp; Android</span></li>
+              <li>
+                <a href="#business" onClick={(e) => scrollToSection(e, "business")}>
+                  <span className="arrow">›</span>
+                  <span>Business</span>
+                </a>
+              </li>
+              <li>
+                <a href="#about" onClick={(e) => scrollToSection(e, "about")}>
+                  <span className="arrow">›</span>
+                  <span>About</span>
+                </a>
+              </li>
+              <li>
+                <a href="#contact-us" onClick={(e) => scrollToSection(e, "contact-us")}>
+                  <span className="arrow">›</span>
+                  <span>Contact</span>
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3: Services */}
-          <div className="footer-col">
-            <h4 className="footer-heading">Capabilities</h4>
+          {/* COL 3: PRODUCT */}
+          <div className="col-6 col-md-3 footer-links-col text-start">
+            <h6 className="footer-title">Product</h6>
             <ul className="footer-links">
-              <li><Link to="/#services" className="footer-link">Mobile App Engineering</Link></li>
-              <li><Link to="/#services" className="footer-link">Cloud &amp; Real-Time Systems</Link></li>
-              <li><Link to="/#services" className="footer-link">UI/UX &amp; Product Design</Link></li>
+              <li>
+                <a href="#product" onClick={(e) => scrollToSection(e, "product")}>
+                  <span className="arrow">›</span>
+                  <span>inbbl</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://inbbl.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="arrow">↗</span>
+                  <span>inbbl Website</span>
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Col 4: Legal & Policies (For Store Reviewers) */}
-          <div className="footer-col">
-            <h4 className="footer-heading">Legal &amp; Store Policies</h4>
-            <ul className="footer-links">
-              <li><Link to="/privacy-policy" className="footer-link">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="footer-link">Terms &amp; Conditions</Link></li>
-              <li><Link to="/delete-account" className="footer-link">Account &amp; Data Deletion</Link></li>
-              <li><Link to="/support" className="footer-link highlight">Helpdesk &amp; Support</Link></li>
-              <li><Link to="/about" className="footer-link">About Friends Universe</Link></li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="footer-bottom-bar">
-          <div className="footer-contact-items">
-            <span className="contact-item">
-              <ShieldCheck size={14} /> Registered in Bengaluru, Karnataka, India
-            </span>
-            <span className="contact-item">
-              <Phone size={14} /> <a href="tel:+918087763470" className="footer-bottom-link">+91 80877 63470</a>
-            </span>
-            <span className="contact-item">
-              <Mail size={14} /> <a href="mailto:contact@friendsuniverse.in" className="footer-bottom-link">contact@friendsuniverse.in</a>
-            </span>
-          </div>
-          <p className="copyright-text">
-            © {currentYear} Friends Universe Private Limited. All rights reserved.
-          </p>
+        {/* ROW 3 */}
+        <div className="footer-bottom text-center">
+          © {currentYear} Friends Universe Private Limited. All rights reserved.
         </div>
+
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;
