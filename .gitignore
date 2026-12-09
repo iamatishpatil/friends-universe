@@ -1,4 +1,7 @@
 # Logs
+# Cloned repos / local forks
+japleen-friend-universe/
+
 logs
 *.log
 npm-debug.log*
