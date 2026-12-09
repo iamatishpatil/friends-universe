@@ -37,7 +37,7 @@ const ParticleText = () => {
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#A0D800";
-      ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
+      ctx.font = `700 ${fontSize}px "Sora", "Manrope", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 6);

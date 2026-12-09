@@ -38,7 +38,7 @@ The website focuses on three core pillars on one streamlined page: **Business**,
 - **Build Tooling:** Create React App (`react-scripts` `5.0.1`)
 - **Styling & Grid:** Bootstrap `^5.3.8`, React-Bootstrap `^2.10.10`, and custom modular CSS (`src/styles/color.css`)
 - **Animations:** AOS (`aos` `^2.3.4`), CSS keyframes, and HTML5 Canvas particles
-- **Typography:** Google Fonts (*Plus Jakarta Sans* & *DM Sans*)
+- **Typography:** Apple iOS System Font (*SF Pro* via `ui-sans-serif` / `-apple-system`) with *Inter* web fallback
 
 ---
 
