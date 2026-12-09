@@ -12,7 +12,7 @@ The website focuses on three core pillars on one streamlined page: **Business**,
 - **Corporate Identification Number (CIN):** `U62090KA2026PTC215046`
 - **Dun & Bradstreet (D-U-N-S®) Number:** `77-201-0629`
 - **Direct Helpline:** `+91 80877 63470`
-- **Emails:** `support@friendsuniverse.in` | `contact@friendsuniverse.in`
+- **Email:** `Shrikant@frienduniverse.in`
 - **Registered Office & Principal Place of Business:**
   46/4, Novel Tech Park, Begur, GB Palya Kudlu Gate, Bengaluru Urban, Karnataka - 560068, India
 
@@ -23,12 +23,12 @@ The website focuses on three core pillars on one streamlined page: **Business**,
 1. **Hero (`#home`, `src/components/sectionHero.jsx`):** Brand headline, engineering overview, flanking visuals, and direct CTA.
 2. **Business (`#business`, `src/components/section2.jsx`, `inbbl.jsx`, `supporting.jsx`):**
    - Core software capabilities (Mobile App Development, Web Application Development, UI/UX Product Design, Growth & Digital Marketing) with the interactive `"FU"` particle canvas (`src/components/particalText.jsx`).
-   - Flagship product showcase for **inbbl** (Connect, Make Friends, Host Events, Join Events; Google Play Store & Apple App Store).
+   - Flagship product showcase for **inbbl** (`https://inbbl.vercel.app/`, Google Play Store & Apple App Store).
    - Supporting diverse communities across Bharat with an infinite CSS marquee (`src/components/languages.jsx`).
 3. **About (`#about`, `src/components/visionMission.jsx`):**
    - *Local roots, Global reach* - **Vision** and **Mission** cards.
-4. **Contact (`#contact-us`, `src/components/footer.jsx`):**
-   - Sleek black corporate footer featuring the green `FU` logo, `CIN` and `D-U-N-S®` badges, Google Maps office link, phone (`+91 80877 63470`), emails (`support@friendsuniverse.in`, `contact@friendsuniverse.in`), and section navigation.
+4. **Contact (`#contact-us`, `src/components/Footer.jsx`):**
+   - Sleek black corporate footer featuring the green `FU` logo, `CIN` and `D-U-N-S®` badges, Google Maps office link, phone (`+91 80877 63470`), email (`Shrikant@frienduniverse.in`), and section navigation.
 
 ---
 
