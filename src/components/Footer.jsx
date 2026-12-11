@@ -78,9 +78,15 @@ const Footer = () => {
               </a>
             </div>
             <div className="footer-contact-item">
-              <img src={email} alt="email" />
-              <a href="mailto:Shrikant@frienduniverse.in" className="footer-contact-link">
-                Shrikant@frienduniverse.in
+              <img src={email} alt="corporate email" />
+              <a href="mailto:contact@friendsuniverse.in" className="footer-contact-link">
+                contact@friendsuniverse.in
+              </a>
+            </div>
+            <div className="footer-contact-item">
+              <img src={email} alt="director email" />
+              <a href="mailto:Shrikant@friendsuniverse.in" className="footer-contact-link">
+                Shrikant@friendsuniverse.in
               </a>
             </div>
           </div>

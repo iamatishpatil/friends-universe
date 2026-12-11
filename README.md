@@ -12,7 +12,7 @@ The website focuses on three core pillars on one streamlined page: **Business**,
 - **Corporate Identification Number (CIN):** `U62090KA2026PTC215046`
 - **Dun & Bradstreet (D-U-N-S®) Number:** `77-201-0629`
 - **Direct Helpline:** `+91 80877 63470`
-- **Email:** `Shrikant@frienduniverse.in`
+- **Emails:** `contact@friendsuniverse.in` | `Shrikant@friendsuniverse.in`
 - **Registered Office & Principal Place of Business:**
   46/4, Novel Tech Park, Begur, GB Palya Kudlu Gate, Bengaluru Urban, Karnataka - 560068, India
 
@@ -28,7 +28,7 @@ The website focuses on three core pillars on one streamlined page: **Business**,
 3. **About (`#about`, `src/components/visionMission.jsx`):**
    - *Local roots, Global reach* - **Vision** and **Mission** cards.
 4. **Contact (`#contact-us`, `src/components/Footer.jsx`):**
-   - Sleek black corporate footer featuring the green `FU` logo, `CIN` and `D-U-N-S®` badges, Google Maps office link, phone (`+91 80877 63470`), email (`Shrikant@frienduniverse.in`), and section navigation.
+   - Sleek black corporate footer featuring the green `FU` logo, `CIN` and `D-U-N-S®` badges, Google Maps office link, phone (`+91 80877 63470`), emails (`contact@friendsuniverse.in`, `Shrikant@friendsuniverse.in`), and section navigation.
 
 ---
 
