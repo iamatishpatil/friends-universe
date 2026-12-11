@@ -83,12 +83,6 @@ const Footer = () => {
                 contact@friendsuniverse.in
               </a>
             </div>
-            <div className="footer-contact-item">
-              <img src={email} alt="director email" />
-              <a href="mailto:Shrikant@friendsuniverse.in" className="footer-contact-link">
-                Shrikant@friendsuniverse.in
-              </a>
-            </div>
           </div>
 
           {/* COL 2: QUICK LINKS */}
